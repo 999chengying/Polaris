@@ -42,9 +42,12 @@ class PolarisTimeOperator:
         return min_diff, moving
 
     def _format_bin(self, yao_list):
-        lower = "".join(str(x) for x in yao_list[0:3])
-        upper = "".join(str(x) for x in yao_list[3:6])
-        return upper + lower
+    """
+    附录 D 规范：6 位字符串，最右为初爻。
+    输入 yao_list 为 [初, 二, 三, 四, 五, 上]（从下到上）。
+    输出为 上六 上五 上四 下三 下二 初（从右到左读）。
+    """
+    return "".join(str(x) for x in reversed(yao_list))  
 
     def _gen_ben_yao(self, raw_vectors):
         """生成本卦 6 爻"""
