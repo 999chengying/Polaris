@@ -64,3 +64,13 @@
 ### 🛡️ Security / Fixed (修复)
 - 解决了早期浮点运算带来的精度漂移风险。
 - 通过 GNN 流形约束与 PTPP 定则，从物理底层解决了大语言模型的“模式坍塌”与“幻觉发散”。
+
+## [1.1.2] - 2026-12-12
+### Added
+- `src/polaris/poetry/`：统一诗词生成器，合并 5 套散落实现。
+### Changed
+- `ring3_singularity.py`：`break_deadlock` 统一为 `×3+5`，吸收 `run_guardrail`。
+- `demo_houtian_avoid5_bus.py` 改名 `variants/demo_houtian_ring_variant.py`，加变体标注。
+- 4 个 API 依赖 demo 移入 `examples/applications/`；矩阵可视化移入 `tools/`。
+### Removed
+- 7 个被合并/被证伪/重复的旧文件（见 CHANGELOG 详情）。
