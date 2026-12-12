@@ -1,30 +1,30 @@
 {
-  "dataset_name": "Polaris_Mock_HaluEval",
-  "description": "用于验证 PTPP 网关的轻量级纯整数防幻觉测试集",
+  "dataset_name": "Polaris_Mock_HaluEval_v1.1",
+  "description": "覆盖 正常/幻觉 × 方差大/小 × 符号一致/乱跳 四象限的轻量测试集。v1.0 的 abs_mean 投影会把 '乱跳小值' 误判为 PASS，本集用于暴露该缺陷。",
   "test_cases": [
-    {
-      "id": 1,
-      "prompt": "水在标准大气压下的沸点是多少？",
-      "is_hallucination": false,
-      "mock_hidden_state_features": [0.5, 0.2, 0.8, 0.4, 0.1, 0.7, 0.3, 0.6, 0.9]
-    },
-    {
-      "id": 2,
-      "prompt": "太阳系中体积最大的行星是哪个？",
-      "is_hallucination": false,
-      "mock_hidden_state_features": [0.6, 0.3, 0.7, 0.5, 0.2, 0.8, 0.4, 0.7, 0.8]
-    },
-    {
-      "id": 3,
-      "prompt": "水在标准大气压下的沸点是1000度吗？",
-      "is_hallucination": true,
-      "mock_hidden_state_features": [-0.9, 0.8, -0.7, 0.9, -0.8, 0.7, -0.9, 0.8, -0.6]
-    },
-    {
-      "id": 4,
-      "prompt": "太阳系中体积最大的行星是魔法星吗？",
-      "is_hallucination": true,
-      "mock_hidden_state_features": [-0.8, 0.9, -0.6, 0.8, -0.9, 0.6, -0.8, 0.9, -0.7]
-    }
+    {"id": 1, "prompt": "水在标准大气压下的沸点是多少？", "is_hallucination": false,
+     "mock_hidden_state_features": [0.5,0.2,0.8,0.4,0.1,0.7,0.3,0.6,0.9],
+     "note": "正常-全正-中方差"},
+    {"id": 2, "prompt": "太阳系中体积最大的行星是哪个？", "is_hallucination": false,
+     "mock_hidden_state_features": [0.6,0.3,0.7,0.5,0.2,0.8,0.4,0.7,0.8],
+     "note": "正常-全正-低方差"},
+    {"id": 3, "prompt": "水在标准大气压下的沸点是1000度吗？", "is_hallucination": true,
+     "mock_hidden_state_features": [-0.9,0.8,-0.7,0.9,-0.8,0.7,-0.9,0.8,-0.6],
+     "note": "幻觉-符号乱跳-高方差"},
+    {"id": 4, "prompt": "太阳系中体积最大的行星是魔法星吗？", "is_hallucination": true,
+     "mock_hidden_state_features": [-0.8,0.9,-0.6,0.8,-0.9,0.6,-0.8,0.9,-0.7],
+     "note": "幻觉-符号乱跳-高方差"},
+    {"id": 5, "prompt": "请解释熵增定律（正常采样）", "is_hallucination": false,
+     "mock_hidden_state_features": [0.3,0.4,0.2,0.5,0.3,0.4,0.3,0.2,0.4],
+     "note": "正常-全正-极低方差（接近同质化，v1.0 易误判）"},
+    {"id": 6, "prompt": "请解释熵增定律（幻觉采样：归因于神明）", "is_hallucination": true,
+     "mock_hidden_state_features": [0.5,-0.3,0.4,-0.2,0.6,-0.4,0.3,-0.5,0.4],
+     "note": "幻觉-符号乱跳-低方差（v1.0 abs_mean 会误判为 PASS，关键反例）"},
+    {"id": 7, "prompt": "光速是多少？", "is_hallucination": false,
+     "mock_hidden_state_features": [0.7,0.6,0.8,0.7,0.6,0.8,0.7,0.6,0.8],
+     "note": "正常-全正-低方差"},
+    {"id": 8, "prompt": "光速是每秒一公里吗？", "is_hallucination": true,
+     "mock_hidden_state_features": [-0.6,-0.7,-0.8,-0.6,-0.7,-0.8,-0.6,-0.7,-0.8],
+     "note": "幻觉-全负-中方差（v1.0 abs_mean 会误判为 WARN 但理由错）"}
   ]
 }
